@@ -14,4 +14,13 @@ public class Main {
     public static int sumar(int a, int b) {
         return a + b;
     }
+
+    public static double dividir(int a, int b) {
+    if (b == 0) {
+        throw new IllegalArgumentException("El divisor no puede ser 0");
+    }
+    return (double) a / b;
 }
+}
+
+
