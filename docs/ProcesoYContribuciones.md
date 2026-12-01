@@ -5,7 +5,7 @@
 
 ## 1. Organización del trabajo
 
-Al inicio dividimos el sistema en cuatro partes con una carga de programación y pruebas similar, de modo que cada integrante desarrollara una capa completa con sus pruebas unitarias:
+Al inicio dividimos el sistema en cuatro partes con una carga de programación y pruebas similar. Cada integrante desarrolló una capa completa con sus pruebas unitarias:
 
 | Parte | Responsabilidad | Paquetes |
 |---|---|---|
@@ -14,11 +14,11 @@ Al inicio dividimos el sistema en cuatro partes con una carga de programación y
 | 3 | Servicio: une el dominio con el guardado, reversión ante fallos y mensajes | `servicio` |
 | 4 | Interfaz gráfica en Swing y punto de entrada de la aplicación | `interfaz`, `aplicacion` |
 
-Cada integrante trabajó en su propia rama y entregó su parte mediante un *pull request* hacia `main`. Las tareas comunes (integración, README y documentación de la entrega) quedaron a cargo del integrante de la Parte 3, que tenía la parte de programación más ligera, para equilibrar la carga total.
+Cada integrante trabajó en su propia rama y entregó su parte mediante un *pull request* hacia `main`. Las tareas comunes (integración, README y documentación de la entrega) las asumió Christian, responsable de la Parte 3.
 
 ## 2. Historial de control de versiones
 
-El proyecto se versionó con Git y se alojó en GitHub. Las ramas utilizadas fueron:
+Usamos Git para el control de versiones y GitHub para alojar el repositorio. Trabajamos con las siguientes ramas:
 
 | Rama | Uso |
 |---|---|
@@ -29,7 +29,7 @@ El proyecto se versionó con Git y se alojó en GitHub. Las ramas utilizadas fue
 | `feature/parte4-interfaz-aplicacion` | Parte 4 (interfaz y aplicación) |
 | `AP-1-sumar`, `APP-1-sumar` | Práctica inicial del flujo de ramas y *pull requests* (noviembre) |
 
-Commits por integrante en todas las ramas del repositorio:
+La siguiente tabla muestra los commits de cada integrante considerando todas las ramas:
 
 | Integrante | Usuario de GitHub | Commits |
 |---|---|---|
@@ -38,11 +38,9 @@ Commits por integrante en todas las ramas del repositorio:
 | Amauri Sandoval | Amaurisandovaf | 1 |
 | Samuel Cauich | SamuelSalazar12 | 1 |
 
-El número de commits no refleja por sí solo la cantidad de trabajo: algunos integrantes entregaron su parte completa en uno o dos commits, mientras que los commits de Christian incluyen la aceptación de los *pull requests* y la integración del proyecto.
-
 ## 3. Revisiones e integraciones
 
-Cada parte se revisó antes de incorporarse a `main`. Las integraciones quedaron registradas en el historial:
+Revisamos cada parte antes de incorporarla a `main`. Las integraciones quedaron registradas en el historial del repositorio:
 
 | Fecha | Commit | Integración |
 |---|---|---|
@@ -63,7 +61,7 @@ Cada parte se revisó antes de incorporarse a `main`. Las integraciones quedaron
 
 Corregimos estos puntos en el commit `f96457a` y verificamos que las pruebas de todas las partes pasaran juntas.
 
-**Decisiones revisadas durante la integración.** También se discutió si un turno debía pasar automáticamente a la primera ventanilla libre. Lo descartamos porque contradice el caso CV-01 de la ERS y la aclaración del profesor de que el cajero indica cuándo termina la atención. En su lugar, cada ventanilla tiene sus propios botones *Asignar siguiente* y *Finalizar*.
+**Decisiones revisadas durante la integración.** Durante la integración también discutimos si un turno debía pasar automáticamente a la primera ventanilla libre. Lo descartamos porque contradice el caso CV-01 de la ERS y la aclaración del profesor de que el cajero indica cuándo termina la atención. Por eso, cada ventanilla tiene sus propios botones *Asignar siguiente* y *Finalizar*.
 
 ## 4. Entorno de trabajo y cambios respecto a la ADA-08
 
@@ -80,8 +78,8 @@ Durante el desarrollo utilizamos las siguientes herramientas:
 
 **Cambios respecto a lo planeado en la ADA-08:**
 
-- **Interfaz con Swing en lugar de JavaFX.** JavaFX requiere bibliotecas adicionales que dependen del sistema operativo, lo que complicaba la instalación en los equipos del equipo y la ejecución con las instrucciones del README.
-- **Verificación manual del estándar de codificación.** No configuramos una herramienta automática (como Checkstyle); la uniformidad del código se revisó de forma manual. Esto queda registrado como oportunidad de mejora en `RevisionCalidad.md`.
+- **Interfaz con Swing en lugar de JavaFX.** JavaFX requiere bibliotecas adicionales según el sistema operativo. Cambiamos a Swing para que el proyecto pudiera ejecutarse en todas nuestras computadoras siguiendo únicamente el README.
+- **Verificación manual del estándar de codificación.** No llegamos a configurar una herramienta automática como Checkstyle, así que revisamos el código de forma manual. Lo registramos como oportunidad de mejora en `RevisionCalidad.md`.
 
 ## 5. Aportaciones de cada integrante
 
@@ -94,12 +92,12 @@ Durante el desarrollo utilizamos las siguientes herramientas:
 
 ## 6. Uso y validación de inteligencia artificial
 
-Utilizamos un asistente de inteligencia artificial (Claude) como apoyo en varias etapas. La responsabilidad sobre el código y las pruebas fue del equipo, y cada aporte se revisó antes de incorporarlo.
+Utilizamos un asistente de inteligencia artificial (Claude) como apoyo en varias etapas del proyecto. Revisamos cada propuesta antes de incorporarla y la comprobamos con las pruebas. En la tabla se resume en qué lo usamos y cómo lo verificamos:
 
 | Tarea | Aporte de la IA | Cómo lo verificamos |
 |---|---|---|
-| Planeación | Propuesta de división del sistema en cuatro partes con carga similar | El equipo ajustó la propuesta y asignó las partes |
+| Planeación | Propuesta de división del sistema en cuatro partes con carga similar | Ajustamos la propuesta y asignamos las partes |
 | Integración | Detección de los errores de compilación al unir las partes y adaptación de la capa de servicio y de persistencia a la versión final del dominio | Compilación del proyecto y ejecución de las pruebas de todas las partes juntas |
-| Revisión contra la ERS | Identificación de una función de asignación automática que contradecía el caso CV-01, de un posible identificador repetido al cargar archivos modificados y de transiciones de `Turno` accesibles desde fuera del dominio | Revisión de la ERS por el equipo y pruebas agregadas para cada corrección |
+| Revisión contra la ERS | Identificación de una función de asignación automática que contradecía el caso CV-01, de un posible identificador repetido al cargar archivos modificados y de transiciones de `Turno` accesibles desde fuera del dominio | Revisamos la ERS y agregamos pruebas para cada corrección |
 | Pruebas | Propuesta de pruebas adicionales: casos CV-04 a CV-06, prueba de rendimiento con 200 turnos y validación de identificadores | Ejecución de `mvn test` con 95 pruebas aprobadas; revisión de que cada prueba falle si se elimina la regla que verifica |
-| Documentación | Borradores del README, la matriz de cumplimiento, los resultados de pruebas y esta revisión | El equipo revisó y ajustó el contenido, y comprobó que las referencias a clases y pruebas existieran en el código |
+| Documentación | Borradores del README, la matriz de cumplimiento, los resultados de pruebas y la revisión de calidad | Revisamos y ajustamos el contenido, y comprobamos que las referencias a clases y pruebas existieran en el código |

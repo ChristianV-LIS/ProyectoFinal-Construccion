@@ -41,7 +41,7 @@ class GestorTurnosTest {
         return ventanillas.stream().filter(v -> v.id().equals(id)).findFirst().orElseThrow();
     }
 
-    // ------------------------------------------------------------- registrar / fila
+    // registrar y fila
 
     @Test
     @DisplayName("Registrar genera id, secuencia y fecha del reloj; el turno queda En espera")
@@ -78,7 +78,7 @@ class GestorTurnosTest {
     @DisplayName("La fila se ordena por secuencia, no por id ni por hora (RN-02)")
     void filaSeOrdenaPorSecuencia() {
         LocalDateTime misma = FECHA_ESPERADA;
-        // Ids que alfabéticamente irían al revés y fechas idénticas.
+        // ids que por orden alfabetico quedarian al reves y con la misma fecha
         Turno primero = new Turno("T9", 1, misma);
         Turno segundo = new Turno("T10", 2, misma);
         gestor.restaurar(List.of(segundo, primero), 2);
@@ -87,7 +87,7 @@ class GestorTurnosTest {
         assertEquals("T9", gestor.asignarSiguiente("V01").getId());
     }
 
-    // ------------------------------------------------------------- ventanillas
+    // ventanillas
 
     @Test
     @DisplayName("Al inicio las tres ventanillas V01, V02 y V03 están libres")
@@ -111,7 +111,7 @@ class GestorTurnosTest {
         assertTrue(ventanilla(ventanillas, "V03").estaLibre());
     }
 
-    // ------------------------------------------------------------- asignar
+    // asignar
 
     @Test
     @DisplayName("Asignar respeta FIFO sin importar qué ventanilla pide primero")
@@ -176,7 +176,7 @@ class GestorTurnosTest {
         assertEquals(List.of("T004"), ids(gestor.consultarFila()));
     }
 
-    // ------------------------------------------------------------- finalizar
+    // finalizar
 
     @Test
     @DisplayName("Finalizar deja el turno Atendido y libera la ventanilla")
@@ -221,7 +221,7 @@ class GestorTurnosTest {
         assertThrows(VentanillaInexistenteException.class, () -> gestor.finalizarAtencion(null));
     }
 
-    // ------------------------------------------------------------- cancelar
+    // cancelar
 
     @Test
     @DisplayName("Cancelar un turno en espera lo saca de la fila pero lo conserva en el historial")
@@ -274,7 +274,7 @@ class GestorTurnosTest {
         assertFalse(ventanilla(gestor.consultarVentanillas(), "V01").estaLibre());
     }
 
-    // ------------------------------------------------------------- historial
+    // historial
 
     @Test
     @DisplayName("El historial muestra turnos en los cuatro estados")
@@ -291,7 +291,7 @@ class GestorTurnosTest {
                 EstadoTurno.EN_ESPERA, EstadoTurno.CANCELADO), estados);
     }
 
-    // ------------------------------------------------------------- encapsulamiento
+    // encapsulamiento
 
     @Test
     @DisplayName("Modificar un turno devuelto no altera el estado interno del gestor")
@@ -303,7 +303,7 @@ class GestorTurnosTest {
         assertEquals(List.of("T001"), ids(gestor.consultarFila()));
     }
 
-    // ------------------------------------------------------------- exportar / restaurar
+    // exportar y restaurar
 
     @Test
     @DisplayName("Exportar y restaurar reproducen el estado, incluida la ventanilla ocupada")

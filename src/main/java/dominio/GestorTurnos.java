@@ -122,7 +122,7 @@ public class GestorTurnos {
     }
 
     private void validarVentanillaExiste(String ventanillaId) {
-        // List.of(...).contains(null) lanza NPE, por eso se comprueba null aparte.
+        // ojo: List.of(...).contains(null) truena con NPE, por eso el null se revisa antes
         if (ventanillaId == null || !VENTANILLAS.contains(ventanillaId)) {
             throw new VentanillaInexistenteException(ventanillaId, VENTANILLAS);
         }

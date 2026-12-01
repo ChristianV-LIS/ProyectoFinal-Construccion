@@ -211,7 +211,7 @@ class ServicioTurnosTest {
     }
 
     @Test
-    @DisplayName("Asignar acepta la ventanilla escrita de otra forma (v2 → V02)")
+    @DisplayName("Asignar acepta la ventanilla escrita de otra forma (v2 es V02)")
     void asignarAceptaLaVentanillaEscritaDeOtraForma() {
         servicio.registrar();
 

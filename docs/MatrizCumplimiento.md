@@ -4,7 +4,7 @@
 
 ## 1. Propósito
 
-En este documento el equipo relaciona cada requisito de la especificación con el componente del sistema que lo implementa y con la evidencia que permite verificarlo. La mayor parte de la evidencia corresponde a pruebas unitarias y de integración escritas con JUnit 5; cuando un requisito no puede comprobarse de forma automática, se indica que su verificación se realiza mediante inspección o durante la demostración.
+En esta matriz relacionamos cada requisito de la especificación con el componente que lo implementa y con la evidencia que lo verifica. La mayor parte de la evidencia son pruebas unitarias y de integración escritas con JUnit 5. Cuando un requisito no puede comprobarse de forma automática, indicamos que se verifica por inspección o durante la demostración.
 
 Las pruebas se identifican con el formato `Clase#método` y se encuentran en `src/test/java/`.
 
@@ -12,7 +12,7 @@ Las pruebas se identifican con el formato `Clase#método` y se encuentran en `sr
 
 - **Cumple:** el requisito está implementado y existe al menos una prueba automatizada que lo verifica.
 - **Cumple (inspección):** el requisito está implementado y su verificación se realiza revisando la interfaz, el código o el repositorio.
-- **Pendiente:** el requisito está implementado, pero falta registrar una evidencia que depende del equipo de la demostración.
+- **Pendiente:** el requisito está implementado, pero falta registrar una evidencia que depende de la computadora de la demostración.
 
 ## 2. Requisitos funcionales
 
@@ -46,7 +46,7 @@ Las pruebas se identifican con el formato `Clase#método` y se encuentran en `sr
 | RN-09 | Los estados Atendido y Cancelado son terminales y permanecen en el historial | `Turno`, `GestorTurnos.consultarHistorial` | `TurnoTest#turnoTerminalNoVuelveAEnAtencion`; `GestorTurnosTest#historialIncluyeTodosLosEstados` | Cumple |
 | RN-10 | Con la fila vacía, la asignación se rechaza sin alterar los datos | `SinTurnosEnEsperaException` | `GestorTurnosTest#asignarSinTurnosSeRechaza`; `ServicioTurnosTest#unRechazoDelDominioNoSeGuarda` | Cumple |
 
-Además de estas reglas, el equipo protegió dos invariantes del dominio: las transiciones de estado de `Turno` solo pueden invocarse desde el paquete `dominio`, y los identificadores no se reutilizan aun cuando el archivo de datos haya sido modificado manualmente (`ValidadorEstadoTest#idQueNoCorrespondeASuSecuenciaSeRechaza`).
+Agregamos también dos protecciones internas en el dominio: las transiciones de estado de `Turno` solo pueden invocarse desde el paquete `dominio`, y los identificadores no se reutilizan aun cuando el archivo de datos haya sido modificado manualmente (`ValidadorEstadoTest#idQueNoCorrespondeASuSecuenciaSeRechaza`).
 
 ## 4. Requisitos de interfaz y de datos
 
@@ -109,7 +109,7 @@ Para ejecutar únicamente esta prueba se utiliza:
 mvn test -Dtest=PruebaRendimientoTest
 ```
 
-Resultados obtenidos en el equipo de la demostración el 1 de diciembre de 2026:
+Resultados que obtuvimos en la computadora de la demostración el 1 de diciembre de 2026:
 
 | Dato | Valor |
 |---|---|
@@ -124,11 +124,11 @@ Resultados obtenidos en el equipo de la demostración el 1 de diciembre de 2026:
 | Finalizar, peor caso (ms) | 15 |
 | Límite establecido por la ERS | 2000 ms por operación |
 
-La medición corresponde a la ejecución de `mvn test`. El tiempo más alto registrado fue de 33 ms (registro), muy por debajo del límite de 2000 ms, por lo que el equipo considera cumplido el requisito. La captura de esta ejecución se incluye en `ResultadosPruebas.md`.
+Estos valores corresponden a la ejecución de `mvn test`. El tiempo más alto fue de 33 ms, en el registro de turnos, frente al límite de 2000 ms. La captura de la ejecución está en `ResultadosPruebas.md`.
 
 ## 8. Resultado de la ejecución de pruebas
 
-La ejecución completa de las pruebas se realiza con `mvn test`. El equipo ejecutó `mvn test` en el equipo de la demostración (Windows 11, Java 17) y obtuvo el siguiente resultado, documentado con capturas en `ResultadosPruebas.md`:
+Ejecutamos `mvn test` en la computadora de la demostración (Windows 11, Java 17) y obtuvimos el siguiente resultado, documentado con capturas en `ResultadosPruebas.md`:
 
 ```
 Tests run: 95, Failures: 0, Errors: 0, Skipped: 0
@@ -139,4 +139,4 @@ Las pruebas cubren casos normales (registro, asignación, finalización y cancel
 
 ## 9. Incumplimientos conocidos
 
-El equipo no identificó incumplimientos respecto a la ERS. Las oportunidades de mejora detectadas en el diseño se registran en `RevisionCalidad.md` y no afectan el cumplimiento de los requisitos.
+No identificamos incumplimientos respecto a la ERS. Las oportunidades de mejora que encontramos en el diseño están registradas en `RevisionCalidad.md` y no afectan el cumplimiento de los requisitos.

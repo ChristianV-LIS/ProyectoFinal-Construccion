@@ -39,19 +39,19 @@ class FormateadorYConfirmacionTest {
                 new ValidadorEntradas());
         ConsultaTurnos consultas = new ConsultaTurnos(gestor);
 
-        // Simulamos un confirmador que primero dice NO y luego SÍ
+        // confirmador falso: la primera vez dice que no y la segunda que si
         final boolean[] respuesta = {false};
         Confirmador confirmadorSimulado = mensaje -> respuesta[0];
 
         PantallaPrincipal pantalla = new PantallaPrincipal(servicio, consultas, confirmadorSimulado);
         pantalla.getBtnRegistrarTurno().doClick(); // Crea T001
 
-        // 1. Intento de cancelar con respuesta NO -> T001 sigue en espera
+        // dice que no -> T001 sigue en espera
         pantalla.getCampoTurnoId().setText("T001");
         pantalla.getBtnCancelar().doClick();
         assertEquals(1, consultas.verFila().size(), "El turno no debe cancelarse si el usuario dice No");
 
-        // 2. Intento de cancelar con respuesta SÍ -> T001 pasa a Cancelado
+        // dice que si -> T001 queda cancelado
         respuesta[0] = true;
         pantalla.getCampoTurnoId().setText("T001");
         pantalla.getBtnCancelar().doClick();
@@ -86,7 +86,7 @@ class FormateadorYConfirmacionTest {
         pantalla.getBtnFinalizar("V01").doClick();
         assertTrue(pantalla.getAreaMensajes().getText().contains("V01"));
 
-        // El cajero de V02 finaliza: queda libre y nadie pasa solo
+        // V02 finaliza, queda libre y no se asigna nadie solo
         pantalla.getBtnFinalizar("V02").doClick();
         assertTrue(consultas.verVentanillas().get(1).libre());
         assertEquals(1, consultas.verFila().size(), "Finalizar no debe pasar al siguiente automáticamente");

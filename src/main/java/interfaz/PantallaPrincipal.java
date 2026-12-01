@@ -65,7 +65,7 @@ public class PantallaPrincipal extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // 1. Panel superior: operaciones de la fila y, debajo, los controles de cada ventanilla
+        // arriba: registrar/cancelar y abajo los botones de cada ventanilla
         JPanel panelControles = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelControles.setBorder(BorderFactory.createTitledBorder("Operaciones de Turnos"));
 
@@ -90,7 +90,7 @@ public class PantallaPrincipal extends JFrame {
         panelSuperior.add(panelCajas, BorderLayout.SOUTH);
         add(panelSuperior, BorderLayout.NORTH);
 
-        // 2. Panel central con las 3 tablas
+        // en medio van las 3 tablas
         JPanel panelTablas = new JPanel(new GridLayout(1, 3, 10, 10));
         panelTablas.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
 
@@ -109,7 +109,7 @@ public class PantallaPrincipal extends JFrame {
 
         add(panelTablas, BorderLayout.CENTER);
 
-        // 3. Panel inferior de mensajes
+        // abajo los mensajes
         areaMensajes = new JTextArea(3, 60);
         areaMensajes.setEditable(false);
         areaMensajes.setLineWrap(true);
@@ -253,7 +253,7 @@ public class PantallaPrincipal extends JFrame {
         });
     }
 
-    // --- Métodos de acceso para pruebas automatizadas de interfaz ---
+    // getters que usan las pruebas de la interfaz
     public JTextField getCampoTurnoId() {
         return campoTurnoId;
     }

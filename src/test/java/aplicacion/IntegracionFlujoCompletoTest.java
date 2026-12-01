@@ -25,17 +25,17 @@ class IntegracionFlujoCompletoTest {
     void recorridoCompletoYReinicioDesdeArchivo() throws PersistenciaException {
         Path archivoDatos = tempDir.resolve("turnos.sgt");
 
-        // --- Primera sesión ---
+        // primera vez que se abre la app
         GestorTurnos gestor1 = new GestorTurnos();
         ServicioTurnos servicio1 = abrir(gestor1, archivoDatos);
         ConsultaTurnos consultas1 = new ConsultaTurnos(gestor1);
 
-        // 1. Registrar T001 y T002
+        // se registran T001 y T002
         assertTrue(servicio1.registrar().exito());
         assertTrue(servicio1.registrar().exito());
         assertEquals(2, consultas1.verFila().size());
 
-        // 2. Asignar T001 a V01 y finalizarlo (el cajero decide cuándo termina)
+        // T001 pasa a V01 y luego se finaliza a mano
         assertTrue(servicio1.asignarSiguiente("V01").exito());
         assertFalse(consultas1.verVentanillas().get(0).libre());
         assertEquals("T001", consultas1.verVentanillas().get(0).turnoId());
@@ -43,11 +43,11 @@ class IntegracionFlujoCompletoTest {
         assertTrue(servicio1.finalizar("V01").exito());
         assertTrue(consultas1.verVentanillas().get(0).libre());
 
-        // 3. Cancelar T002
+        // se cancela T002
         assertTrue(servicio1.cancelar("T002").exito());
         assertTrue(consultas1.verFila().isEmpty());
 
-        // --- Segunda sesión (reinicio del sistema) ---
+        // se vuelve a abrir con el mismo archivo
         GestorTurnos gestor2 = new GestorTurnos();
         ServicioTurnos servicio2 = abrir(gestor2, archivoDatos);
         ConsultaTurnos consultas2 = new ConsultaTurnos(gestor2);

@@ -1,6 +1,6 @@
 # Sistema de Gestión de Turnos (SGT)
 
-Este repositorio contiene el proyecto final de la asignatura Construcción de Software (Actividad 9). El equipo desarrolló una aplicación de escritorio en Java que administra una fila única de turnos atendida por tres ventanillas (V01, V02 y V03). La fila opera bajo el criterio FIFO: el primer turno registrado es el primero en ser atendido.
+Este repositorio contiene el proyecto final de la asignatura Construcción de Software (Actividad 9). En él desarrollamos una aplicación de escritorio en Java para administrar una fila única de turnos atendida por tres ventanillas (V01, V02 y V03). La fila sigue el criterio FIFO, por lo que el primer turno registrado es el primero en ser atendido.
 
 La aplicación permite:
 
@@ -10,7 +10,7 @@ La aplicación permite:
 - finalizar una atención;
 - cancelar un turno que todavía se encuentra en espera.
 
-La información se almacena en un archivo local, de modo que los turnos se conservan al cerrar y volver a abrir la aplicación.
+Los turnos se guardan en un archivo local y se conservan aunque la aplicación se cierre y se vuelva a abrir.
 
 ## Requisitos de ejecución
 
@@ -80,7 +80,7 @@ src/main/java/
 └── aplicacion/     Aplicacion (método main) y ConsultaTurnos (datos de consulta para la pantalla)
 ```
 
-El equipo organizó las dependencias en un solo sentido: `interfaz → servicio → dominio` y `servicio → persistencia / validacion`. El paquete `dominio` no depende de la interfaz ni del archivo de datos, lo que permite probar sus reglas sin abrir la aplicación (RNF-M01).
+Organizamos las dependencias en un solo sentido: `interfaz → servicio → dominio` y `servicio → persistencia / validacion`. El paquete `dominio` no depende de la interfaz ni del archivo de datos; por eso sus reglas pueden probarse sin abrir la aplicación (RNF-M01).
 
 ## Pruebas por archivo
 
@@ -104,14 +104,14 @@ La relación completa entre requisitos, componentes y pruebas se encuentra en `d
 
 ## Decisiones técnicas
 
-- **Java 17 y Swing.** El equipo eligió Swing porque forma parte de Java y no requiere dependencias adicionales para la interfaz. Se descartó JavaFX porque exige agregar bibliotecas que varían según el sistema operativo, lo que dificulta la instalación.
-- **El orden FIFO se determina por la secuencia, no por el identificador ni por la hora** (RN-02). Cada turno recibe un número que siempre aumenta, y los identificadores no se reutilizan, ni siquiera después de cancelar un turno o de reiniciar la aplicación.
-- **La ocupación de las ventanillas no se almacena por separado.** Se calcula a partir del turno que se encuentra *En atención* en cada ventanilla, de manera que ambos datos no pueden quedar desincronizados.
-- **Cada ventanilla cuenta con sus propios botones.** La asignación y la finalización se realizan desde una ventanilla concreta (RF-04, RF-06). En lugar de una lista desplegable, el equipo decidió que cada ventanilla tuviera los botones *Asignar siguiente* y *Finalizar*. El turno que pasa lo determina el sistema: siempre el que lleva más tiempo en espera. Los botones permanecen activos para que, ante una operación inválida, el usuario conozca el motivo del rechazo (RF-05, RF-07).
-- **La finalización no asigna el siguiente turno.** El cajero indica cuándo concluyó la atención y solicita el siguiente turno cuando está listo; por ello, la aplicación no realiza atenciones automáticas.
-- **Un fallo de guardado no deja cambios aplicados** (RD-02). Antes de cada operación, el servicio conserva una copia del estado. Si la escritura del archivo falla, se restaura dicha copia y se informa el error sin indicar éxito. Además, el archivo se escribe primero en un archivo temporal que posteriormente reemplaza al original, con el fin de evitar que quede incompleto.
-- **Un archivo dañado no se sobrescribe** (RD-03). Si al iniciar la aplicación el archivo no puede leerse o contiene datos incoherentes, se muestra el problema y la aplicación se cierra sin modificarlo, para no perder la información existente.
-- **Formato de texto plano.** El equipo optó por un archivo de texto para no depender de bibliotecas externas y para que su contenido pueda revisarse manualmente:
+- **Java 17 y Swing.** Elegimos Swing porque viene incluido en Java y no necesita dependencias adicionales. Descartamos JavaFX porque requiere bibliotecas distintas según el sistema operativo.
+- **El orden FIFO se determina por la secuencia, no por el identificador ni por la hora** (RN-02). Cada turno recibe un número de secuencia creciente. Los identificadores no se reutilizan, aun después de cancelar un turno o de reiniciar la aplicación.
+- **La ocupación de las ventanillas no se almacena por separado.** La calculamos a partir del turno que está *En atención* en cada ventanilla, para no guardar el mismo dato en dos lugares.
+- **Cada ventanilla cuenta con sus propios botones.** La asignación y la finalización se hacen desde una ventanilla concreta (RF-04, RF-06), así que en lugar de una lista desplegable optamos por que cada ventanilla tuviera sus botones *Asignar siguiente* y *Finalizar*. El sistema decide qué turno pasa, que siempre es el que lleva más tiempo en espera. Los botones permanecen activos para que, si la operación no es válida, el usuario vea el motivo del rechazo (RF-05, RF-07).
+- **La finalización no asigna el siguiente turno.** El cajero indica cuándo terminó la atención y solicita el siguiente turno cuando está listo.
+- **Un fallo de guardado no deja cambios aplicados** (RD-02). Antes de cada operación, el servicio conserva una copia del estado. Si la escritura falla, se restaura esa copia y se muestra el error en lugar de un mensaje de éxito. La escritura se realiza primero en un archivo temporal que después reemplaza al original.
+- **Un archivo dañado no se sobrescribe** (RD-03). Si al iniciar el archivo no puede leerse o tiene datos incoherentes, la aplicación muestra el problema y se cierra sin modificarlo.
+- **Formato de texto plano.** Usamos un archivo de texto porque no requiere bibliotecas externas y su contenido se puede revisar a mano:
 
   ```
   SGT v1
@@ -125,7 +125,7 @@ La relación completa entre requisitos, componentes y pruebas se encuentra en `d
 
 ## Estándar de codificación
 
-El equipo adoptó **Google Java Style** con dos ajustes: sangría de 4 espacios y una longitud máxima de 120 caracteres por línea. Adicionalmente, se establecieron los siguientes criterios:
+Adoptamos **Google Java Style** con dos ajustes: sangría de 4 espacios y una longitud máxima de 120 caracteres por línea. Además, acordamos los siguientes criterios:
 
 - nombres en español que describen el propósito de cada elemento;
 - clases con una sola responsabilidad;
@@ -143,4 +143,4 @@ El equipo adoptó **Google Java Style** con dos ajustes: sangría de 4 espacios 
 
 ## Alcance
 
-De forma intencional, la aplicación **no** incluye prioridades, alta o baja de ventanillas, usuarios o inicio de sesión, reportes, estadísticas, tiempos de espera ni atención automática.
+Conforme a la especificación, la aplicación **no** incluye prioridades, alta o baja de ventanillas, usuarios o inicio de sesión, reportes, estadísticas, tiempos de espera ni atención automática.
