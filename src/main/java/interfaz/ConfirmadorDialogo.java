@@ -3,9 +3,6 @@ package interfaz;
 import java.awt.Component;
 import javax.swing.JOptionPane;
 
-/**
- * Implementación real del confirmador mediante cuadro de diálogo modal de Swing.
- */
 public class ConfirmadorDialogo implements Confirmador {
 
     private final Component parent;

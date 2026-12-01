@@ -7,19 +7,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Capa de consulta de solo lectura para alimentar la pantalla principal
- * sin exponer directamente las entidades del dominio.
- */
 public class ConsultaTurnos {
 
-    /** Registro ligero de un turno en espera para la tabla de fila. */
     public record FilaTurno(String id, LocalDateTime fechaHora) {}
 
-    /** Registro ligero del estado actual de una ventanilla. */
     public record EstadoVentanilla(String id, boolean libre, String turnoId) {}
 
-    /** Registro ligero para la tabla de historial general de turnos. */
     public record RegistroHistorial(String id, LocalDateTime fechaHora, String estado, String ventanilla) {}
 
     private final GestorTurnos gestor;

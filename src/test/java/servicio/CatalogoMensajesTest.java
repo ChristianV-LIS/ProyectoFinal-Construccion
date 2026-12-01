@@ -9,7 +9,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import persistencia.PersistenciaException;
 
-/** Pruebas de {@link CatalogoMensajes}. */
 class CatalogoMensajesTest {
 
     private static final LocalDateTime FECHA = LocalDateTime.of(2026, 11, 29, 10, 0);

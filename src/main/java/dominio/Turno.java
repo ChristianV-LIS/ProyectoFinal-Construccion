@@ -3,9 +3,6 @@ package dominio;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-/**
- * Solicitud individual de atención.
- */
 public final class Turno {
 
     private final String id;
@@ -14,31 +11,10 @@ public final class Turno {
     private EstadoTurno estado;
     private String ventanillaAsignada;
 
-    /**
-     * Crea un turno nuevo En espera y sin ventanilla.
-     *
-     * @param id                identificador legible, por ejemplo {@code "T001"}
-     * @param secuencia         número de orden de llegada, único y mayor que cero
-     * @param fechaHoraRegistro momento del registro
-     */
     public Turno(String id, long secuencia, LocalDateTime fechaHoraRegistro) {
         this(id, secuencia, fechaHoraRegistro, EstadoTurno.EN_ESPERA, null);
     }
 
-    /**
-     * Reconstruye un turno con cualquier estado; se usa al restaurar datos persistidos.
-     *
-     * Solo valida que los datos sean utilizables. La coherencia entre turnos
-     * (ids repetidos, ventanillas con dos turnos, etc.) la verifica quien carga
-     * los datos.
-     *
-     * @param id                identificador no vacío
-     * @param secuencia         mayor que cero
-     * @param fechaHoraRegistro no nula
-     * @param estado            no nulo
-     * @param ventanillaAsignada ventanilla o {@code null} si no está asignado
-     * @throws IllegalArgumentException si algún dato obligatorio falta o es inválido
-     */
     public Turno(String id, long secuencia, LocalDateTime fechaHoraRegistro,
                  EstadoTurno estado, String ventanillaAsignada) {
         if (id == null || id.isBlank()) {
@@ -70,7 +46,6 @@ public final class Turno {
         return estado;
     }
 
-    /** @return id de la ventanilla asignada, o {@code null} si aún no se asigna */
     public String getVentanillaAsignada() {
         return ventanillaAsignada;
     }
@@ -83,14 +58,7 @@ public final class Turno {
         return estado == EstadoTurno.EN_ATENCION;
     }
 
-    /**
-     * Pasa el turno de En espera a En atención en la ventanilla indicada.
-     *
-     * @param ventanillaId ventanilla que lo atenderá
-     * @throws IllegalStateException    si el turno no está En espera
-     * @throws IllegalArgumentException si la ventanilla es nula o vacía
-     */
-    public void iniciarAtencion(String ventanillaId) {
+    void iniciarAtencion(String ventanillaId) {
         if (!estaEnEspera()) {
             throw new IllegalStateException("Solo un turno En espera puede iniciar atención; "
                     + id + " está en estado '" + estado.getEtiqueta() + "'.");
@@ -102,13 +70,7 @@ public final class Turno {
         this.ventanillaAsignada = ventanillaId;
     }
 
-    /**
-     * Pasa el turno de En atención a Atendido. Conserva la
-     * ventanilla que lo atendió para efectos del historial.
-     *
-     * @throws IllegalStateException si el turno no está En atención
-     */
-    public void finalizar() {
+    void finalizar() {
         if (!estaEnAtencion()) {
             throw new IllegalStateException("Solo un turno En atención puede finalizarse; "
                     + id + " está en estado '" + estado.getEtiqueta() + "'.");
@@ -116,24 +78,14 @@ public final class Turno {
         this.estado = EstadoTurno.ATENDIDO;
     }
 
-    /**
-     * Pasa el turno de En espera a Cancelado.
-     *
-     * @throws TurnoNoCancelableException si el turno no está En espera
-     */
-    public void cancelar() {
+    void cancelar() {
         if (!estaEnEspera()) {
             throw new TurnoNoCancelableException(id, estado);
         }
         this.estado = EstadoTurno.CANCELADO;
     }
 
-    /**
-     * Crea una copia independiente. El gestor entrega copias para que nadie
-     * pueda saltarse sus validaciones modificando un turno interno.
-     *
-     * @return turno nuevo con los mismos valores
-     */
+    // el gestor regresa copias para que nadie cambie un turno por fuera sin pasar por sus validaciones
     public Turno copiar() {
         return new Turno(id, secuencia, fechaHoraRegistro, estado, ventanillaAsignada);
     }

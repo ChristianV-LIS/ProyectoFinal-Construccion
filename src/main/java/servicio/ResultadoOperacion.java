@@ -1,6 +1,5 @@
 package servicio;
 
-/** Respuesta de cada operación para la pantalla */
 public record ResultadoOperacion(boolean exito, String mensaje, String turnoId) {
 
     public static ResultadoOperacion exito(String mensaje, String turnoId) {

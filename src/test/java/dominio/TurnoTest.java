@@ -12,7 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Pruebas de {@link Turno}: transiciones de estado y rechazos. */
 class TurnoTest {
 
     private static final LocalDateTime FECHA = LocalDateTime.of(2026, 11, 29, 9, 0);

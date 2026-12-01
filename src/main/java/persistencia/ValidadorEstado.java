@@ -7,17 +7,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Revisa que los datos leídos del archivo respeten las reglas del sistema antes de cargarlos (RD-03).
- * Cada {@link Turno} ya valida sus datos al construirse; aquí se revisa el conjunto.
- */
+// revisa que lo que viene del archivo tenga sentido: ids y secuencias sin repetir,
+// ventanillas validas y maximo un turno en atencion por ventanilla
 public class ValidadorEstado {
 
-    /**
-     * @param turnos          turnos leídos del archivo
-     * @param ultimaSecuencia última secuencia leída del archivo
-     * @throws ArchivoCorruptoException si algún dato rompe una regla
-     */
     public void validar(List<Turno> turnos, long ultimaSecuencia) throws ArchivoCorruptoException {
         Set<String> ids = new HashSet<>();
         Set<Long> secuencias = new HashSet<>();
@@ -32,6 +25,11 @@ public class ValidadorEstado {
             if (turno.getSecuencia() > ultimaSecuencia) {
                 throw new ArchivoCorruptoException(
                         "El turno " + turno.getId() + " tiene una secuencia mayor que la última registrada.");
+            }
+            // si el id no cuadra con la secuencia, despues se podria generar un id que ya existe
+            if (!turno.getId().equals(GestorTurnos.generarId(turno.getSecuencia()))) {
+                throw new ArchivoCorruptoException(
+                        "El turno " + turno.getId() + " no corresponde a su secuencia " + turno.getSecuencia() + ".");
             }
             validarVentanilla(turno, ventanillasOcupadas);
         }

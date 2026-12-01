@@ -15,16 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Guarda los turnos en un archivo de texto local (RD-01, RC-04). Formato:
- * <pre>
- * SGT v1
- * ultimaSecuencia=3
- * T001;1;2026-11-13T10:00:05;ATENDIDO;V01
- * T002;2;2026-11-13T10:01:10;EN_ESPERA;
- * </pre>
- * Se eligió texto plano para no depender de librerías externas y poder revisar el archivo a mano.
- */
+// formato del archivo:
+//   SGT v1
+//   ultimaSecuencia=3
+//   T001;1;2026-11-13T10:00:05;ATENDIDO;V01
+//   T002;2;2026-11-13T10:01:10;EN_ESPERA;
+// lo hicimos en texto plano para no meter librerias y poder revisarlo a mano
 public class RepositorioArchivoTexto implements RepositorioTurnos {
 
     static final String ENCABEZADO = "SGT v1";
@@ -36,25 +32,18 @@ public class RepositorioArchivoTexto implements RepositorioTurnos {
     private final Path rutaArchivo;
     private final ValidadorEstado validador;
 
-    /** @param rutaArchivo archivo donde se guardan los turnos */
     public RepositorioArchivoTexto(Path rutaArchivo) {
         this(rutaArchivo, new ValidadorEstado());
     }
 
-    /**
-     * @param rutaArchivo archivo donde se guardan los turnos
-     * @param validador   revisa los datos al cargarlos
-     */
     public RepositorioArchivoTexto(Path rutaArchivo, ValidadorEstado validador) {
         this.rutaArchivo = Objects.requireNonNull(rutaArchivo, "rutaArchivo").toAbsolutePath();
         this.validador = Objects.requireNonNull(validador, "validador");
     }
 
-    /**
-     * Escribe en un archivo temporal y después lo mueve sobre el original.
-     * Si algo falla, el archivo anterior queda intacto y no hay datos a medias (RD-02).
-     */
     @Override
+    // se escribe primero en un temporal y luego se mueve encima del original,
+    // asi si algo falla a la mitad el archivo anterior sigue completo
     public void guardar(List<Turno> turnos, long ultimaSecuencia) throws PersistenciaException {
         Path temporal = null;
         try {
@@ -69,11 +58,8 @@ public class RepositorioArchivoTexto implements RepositorioTurnos {
         }
     }
 
-    /**
-     * Si no hay archivo, el gestor se queda vacío. Si está dañado, avisa y no toca ni el gestor
-     * ni el archivo (RD-03).
-     */
     @Override
+    // si el archivo esta dañado no se carga nada ni se sobrescribe, solo se avisa (RD-03)
     public void cargarEn(GestorTurnos gestor) throws PersistenciaException {
         if (Files.notExists(rutaArchivo)) {
             return;
@@ -137,6 +123,7 @@ public class RepositorioArchivoTexto implements RepositorioTurnos {
     }
 
     private Turno leerTurno(String linea, int numeroLinea) throws ArchivoCorruptoException {
+        // el -1 es para que no se pierda el ultimo campo cuando esta vacio (turno sin ventanilla)
         String[] campos = linea.split(SEPARADOR, -1);
         if (campos.length != CAMPOS_POR_TURNO) {
             throw new ArchivoCorruptoException(
@@ -158,6 +145,7 @@ public class RepositorioArchivoTexto implements RepositorioTurnos {
     private void moverSobreOriginal(Path temporal) throws IOException {
         try {
             Files.move(temporal, rutaArchivo, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        // algunos sistemas de archivos no dejan mover de forma atomica, entonces se mueve normal
         } catch (AtomicMoveNotSupportedException e) {
             Files.move(temporal, rutaArchivo, StandardCopyOption.REPLACE_EXISTING);
         }
@@ -170,7 +158,6 @@ public class RepositorioArchivoTexto implements RepositorioTurnos {
         try {
             Files.deleteIfExists(temporal);
         } catch (IOException ignorada) {
-            // Solo es un temporal; el error que importa ya se está reportando.
         }
     }
 }

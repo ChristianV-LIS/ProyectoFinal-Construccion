@@ -3,10 +3,6 @@ package interfaz;
 import dominio.EstadoTurno;
 import java.awt.Color;
 
-/**
- * Formatea los estados de los turnos a texto visible y proporciona
- * colores de apoyo visual (nunca como único indicador, RNF-U03).
- */
 public final class FormateadorEstado {
 
     private FormateadorEstado() {}
@@ -31,7 +27,6 @@ public final class FormateadorEstado {
         return estadoTexto;
     }
 
-    /** Color suave de apoyo para la interfaz gráfica. */
     public static Color colorApoyo(String estadoTexto) {
         String normalizado = formatearTexto(estadoTexto);
         return switch (normalizado) {

@@ -17,7 +17,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import validacion.ValidadorEntradas;
 
-/** Pruebas de {@link ServicioTurnos}: guardado, rechazos y reversión cuando falla el guardado. */
 class ServicioTurnosTest {
 
     private static final Clock RELOJ_FIJO = Clock.fixed(Instant.parse("2026-11-29T15:00:00Z"), ZoneOffset.UTC);

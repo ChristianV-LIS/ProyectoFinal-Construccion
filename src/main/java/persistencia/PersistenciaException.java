@@ -1,6 +1,5 @@
 package persistencia;
 
-/** Error al leer o escribir los datos. Es comprobada para obligar a manejarla (RF-12). */
 public class PersistenciaException extends Exception {
 
     private static final long serialVersionUID = 1L;

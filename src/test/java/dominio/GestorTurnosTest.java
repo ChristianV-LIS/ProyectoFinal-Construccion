@@ -15,7 +15,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Pruebas de {@link GestorTurnos}: FIFO, ventanillas, rechazos y restauración. */
 class GestorTurnosTest {
 
     private static final Instant INSTANTE = Instant.parse("2026-11-29T15:00:00Z");

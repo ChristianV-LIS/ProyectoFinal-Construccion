@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Pruebas de {@link ValidadorEntradas}: formato de lo que escribe el operador (RNF-S04). */
 class ValidadorEntradasTest {
 
     private final ValidadorEntradas validador = new ValidadorEntradas();

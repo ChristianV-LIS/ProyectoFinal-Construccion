@@ -4,8 +4,6 @@ import aplicacion.ConsultaTurnos;
 import aplicacion.ConsultaTurnos.EstadoVentanilla;
 import aplicacion.ConsultaTurnos.FilaTurno;
 import aplicacion.ConsultaTurnos.RegistroHistorial;
-import aplicacion.ResultadoOperacion;
-import aplicacion.ServicioTurnos;
 import dominio.GestorTurnos;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -15,10 +13,11 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -28,10 +27,10 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import servicio.CatalogoMensajes;
+import servicio.ResultadoOperacion;
+import servicio.ServicioTurnos;
 
-/**
- * Ventana principal del sistema de gestión de turnos (Swing).
- */
 public class PantallaPrincipal extends JFrame {
 
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -40,15 +39,12 @@ public class PantallaPrincipal extends JFrame {
     private final ConsultaTurnos consultas;
     private final Confirmador confirmador;
 
-    // Componentes de entrada y acción
     private final JTextField campoTurnoId;
-    private final JComboBox<String> selectorVentanilla;
     private final JButton btnRegistrarTurno;
-    private final JButton btnAsignarSiguiente;
-    private final JButton btnFinalizar;
+    private final Map<String, JButton> botonesAsignar = new LinkedHashMap<>();
+    private final Map<String, JButton> botonesFinalizar = new LinkedHashMap<>();
     private final JButton btnCancelar;
 
-    // Tablas y modelos
     private final DefaultTableModel modeloFila;
     private final DefaultTableModel modeloVentanillas;
     private final DefaultTableModel modeloHistorial;
@@ -56,7 +52,6 @@ public class PantallaPrincipal extends JFrame {
     private final JTable tablaVentanillas;
     private final JTable tablaHistorial;
 
-    // Área de mensajes
     private final JTextArea areaMensajes;
 
     public PantallaPrincipal(ServicioTurnos servicio, ConsultaTurnos consultas, Confirmador confirmador) {
@@ -66,34 +61,34 @@ public class PantallaPrincipal extends JFrame {
 
         setTitle("Sistema de Gestión de Turnos");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(980, 660);
+        setSize(1060, 700);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // 1. Panel superior de controles
+        // 1. Panel superior: operaciones de la fila y, debajo, los controles de cada ventanilla
         JPanel panelControles = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelControles.setBorder(BorderFactory.createTitledBorder("Operaciones de Turnos"));
 
         campoTurnoId = new JTextField(8);
         campoTurnoId.setToolTipText("Ej. T001");
 
-        selectorVentanilla = new JComboBox<>(GestorTurnos.VENTANILLAS.toArray(new String[0]));
-
         btnRegistrarTurno = new JButton("Registrar turno");
-        btnAsignarSiguiente = new JButton("Asignar siguiente");
-        btnFinalizar = new JButton("Finalizar");
         btnCancelar = new JButton("Cancelar");
 
         panelControles.add(btnRegistrarTurno);
-        panelControles.add(new JLabel("Ventanilla:"));
-        panelControles.add(selectorVentanilla);
-        panelControles.add(btnAsignarSiguiente);
-        panelControles.add(btnFinalizar);
         panelControles.add(new JLabel("ID Turno (cancelar):"));
         panelControles.add(campoTurnoId);
         panelControles.add(btnCancelar);
 
-        add(panelControles, BorderLayout.NORTH);
+        JPanel panelCajas = new JPanel(new GridLayout(1, GestorTurnos.VENTANILLAS.size(), 10, 0));
+        for (String ventanilla : GestorTurnos.VENTANILLAS) {
+            panelCajas.add(crearPanelVentanilla(ventanilla));
+        }
+
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.add(panelControles, BorderLayout.NORTH);
+        panelSuperior.add(panelCajas, BorderLayout.SOUTH);
+        add(panelSuperior, BorderLayout.NORTH);
 
         // 2. Panel central con las 3 tablas
         JPanel panelTablas = new JPanel(new GridLayout(1, 3, 10, 10));
@@ -136,23 +131,20 @@ public class PantallaPrincipal extends JFrame {
             procesarResultado(res);
         });
 
-        btnAsignarSiguiente.addActionListener(e -> {
-            String ventanilla = (String) selectorVentanilla.getSelectedItem();
-            ResultadoOperacion res = servicio.asignar(ventanilla);
-            procesarResultado(res);
-        });
+        botonesAsignar.forEach((ventanilla, boton) ->
+                boton.addActionListener(e -> procesarResultado(servicio.asignarSiguiente(ventanilla))));
 
-        btnFinalizar.addActionListener(e -> {
-            String ventanilla = (String) selectorVentanilla.getSelectedItem();
-            ResultadoOperacion res = servicio.finalizar(ventanilla);
-            procesarResultado(res);
-        });
+        botonesFinalizar.forEach((ventanilla, boton) ->
+                boton.addActionListener(e -> procesarResultado(servicio.finalizar(ventanilla))));
 
         btnCancelar.addActionListener(e -> {
             String id = campoTurnoId.getText();
-            String idMostrar = (id == null || id.isBlank()) ? "(vacío)" : id.trim();
-            if (!confirmador.confirmar("¿Deseas cancelar el turno " + idMostrar + "?")) {
-                mostrarMensaje("Operación cancelada por el usuario.", false);
+            if (id == null || id.isBlank()) {
+                procesarResultado(servicio.cancelar(id));
+                return;
+            }
+            if (!confirmador.confirmar(CatalogoMensajes.preguntaCancelacion(id.trim()))) {
+                mostrarMensaje(CatalogoMensajes.cancelacionDescartada(), false);
                 return;
             }
             ResultadoOperacion res = servicio.cancelar(id);
@@ -163,12 +155,28 @@ public class PantallaPrincipal extends JFrame {
         });
     }
 
+    // cada ventanilla tiene sus propios botones. no se desactivan para que si el cajero
+    // hace algo que no se puede (ej. finalizar estando libre) le salga el mensaje de por que
+    private JPanel crearPanelVentanilla(String ventanilla) {
+        JButton asignar = new JButton("Asignar siguiente");
+        asignar.setToolTipText("Pasa a " + ventanilla + " el turno más antiguo de la fila");
+        JButton finalizar = new JButton("Finalizar");
+        finalizar.setToolTipText("El cajero de " + ventanilla + " terminó de atender al turno actual");
+        botonesAsignar.put(ventanilla, asignar);
+        botonesFinalizar.put(ventanilla, finalizar);
+
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 4));
+        panel.setBorder(BorderFactory.createTitledBorder("Ventanilla " + ventanilla));
+        panel.add(asignar);
+        panel.add(finalizar);
+        return panel;
+    }
+
     private void procesarResultado(ResultadoOperacion resultado) {
         mostrarMensaje(resultado.mensaje(), resultado.exito());
         actualizarPantalla();
     }
 
-    /** Refresca por completo las tres tablas con el estado actual del gestor. */
     public final void actualizarPantalla() {
         // Tabla fila
         modeloFila.setRowCount(0);
@@ -228,6 +236,7 @@ public class PantallaPrincipal extends JFrame {
         return scroll;
     }
 
+    // el color es solo de apoyo, el estado siempre se ve escrito (RNF-U03)
     private void configurarRenderizadorHistorial() {
         tablaHistorial.getColumnModel().getColumn(2).setCellRenderer(new DefaultTableCellRenderer() {
             @Override
@@ -245,14 +254,27 @@ public class PantallaPrincipal extends JFrame {
     }
 
     // --- Métodos de acceso para pruebas automatizadas de interfaz ---
-    public JTextField getCampoTurnoId() { return campoTurnoId; }
-    public JComboBox<String> getSelectorVentanilla() { return selectorVentanilla; }
-    public JButton getBtnRegistrarTurno() { return btnRegistrarTurno; }
-    public JButton getBtnAsignarSiguiente() { return btnAsignarSiguiente; }
-    public JButton getBtnFinalizar() { return btnFinalizar; }
-    public JButton getBtnCancelar() { return btnCancelar; }
-    public JTable getTablaFila() { return tablaFila; }
-    public JTable getTablaVentanillas() { return tablaVentanillas; }
-    public JTable getTablaHistorial() { return tablaHistorial; }
-    public JTextArea getAreaMensajes() { return areaMensajes; }
+    public JTextField getCampoTurnoId() {
+        return campoTurnoId;
+    }
+
+    public JButton getBtnRegistrarTurno() {
+        return btnRegistrarTurno;
+    }
+
+    public JButton getBtnAsignarSiguiente(String ventanilla) {
+        return botonesAsignar.get(ventanilla);
+    }
+
+    public JButton getBtnFinalizar(String ventanilla) {
+        return botonesFinalizar.get(ventanilla);
+    }
+
+    public JButton getBtnCancelar() {
+        return btnCancelar;
+    }
+
+    public JTextArea getAreaMensajes() {
+        return areaMensajes;
+    }
 }

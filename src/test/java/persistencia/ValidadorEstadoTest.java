@@ -9,7 +9,6 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Pruebas de {@link ValidadorEstado}: reglas que deben cumplir los datos cargados. */
 class ValidadorEstadoTest {
 
     private static final LocalDateTime FECHA = LocalDateTime.of(2026, 11, 29, 10, 0);
@@ -32,6 +31,13 @@ class ValidadorEstadoTest {
                 new Turno("T001", 1, FECHA), new Turno("T001", 2, FECHA)), 2));
         assertThrows(ArchivoCorruptoException.class, () -> validador.validar(List.of(
                 new Turno("T001", 1, FECHA), new Turno("T002", 1, FECHA)), 2));
+    }
+
+    @Test
+    @DisplayName("Un id que no corresponde a su secuencia se rechaza")
+    void idQueNoCorrespondeASuSecuenciaSeRechaza() {
+        assertThrows(ArchivoCorruptoException.class,
+                () -> validador.validar(List.of(new Turno("T009", 1, FECHA)), 1));
     }
 
     @Test

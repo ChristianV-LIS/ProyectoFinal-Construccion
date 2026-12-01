@@ -8,20 +8,21 @@ public final class CatalogoMensajes {
     }
 
     public static String turnoRegistrado(Turno turno) {
-        return "Turno " + turno.id() + " registrado. Quedó en espera.";
+        return "Turno " + turno.getId() + " registrado. Quedó en espera.";
     }
 
     public static String turnoAsignado(Turno turno) {
-        return "Turno " + turno.id() + " asignado a " + turno.ventanillaAsignada() + ". Ya está en atención.";
+        return "Turno " + turno.getId() + " asignado a " + turno.getVentanillaAsignada()
+                + ". Ya está en atención.";
     }
 
     public static String atencionFinalizada(Turno turno) {
-        return "Atención del turno " + turno.id() + " finalizada. " + turno.ventanillaAsignada()
+        return "Atención del turno " + turno.getId() + " finalizada. " + turno.getVentanillaAsignada()
                 + " quedó libre: pulsa \"Asignar siguiente\" para pasar a la siguiente persona.";
     }
 
     public static String turnoCancelado(Turno turno) {
-        return "Turno " + turno.id() + " cancelado. Sigue visible en el historial.";
+        return "Turno " + turno.getId() + " cancelado. Sigue visible en el historial.";
     }
 
     public static String errorAlGuardar(Exception causa) {

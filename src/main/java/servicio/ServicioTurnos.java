@@ -1,9 +1,10 @@
 package servicio;
 
-import dominio.EstadoSistema;
 import dominio.GestorTurnos;
 import dominio.ReglaNegocioException;
 import dominio.Turno;
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import persistencia.PersistenciaException;
@@ -18,9 +19,9 @@ public class ServicioTurnos {
     private final ValidadorEntradas validador;
 
     public ServicioTurnos(GestorTurnos gestor, RepositorioTurnos repositorio, ValidadorEntradas validador) {
-        this.gestor = gestor;
-        this.repositorio = repositorio;
-        this.validador = validador;
+        this.gestor = Objects.requireNonNull(gestor, "gestor");
+        this.repositorio = Objects.requireNonNull(repositorio, "repositorio");
+        this.validador = Objects.requireNonNull(validador, "validador");
     }
 
     public ResultadoOperacion registrar() {
@@ -45,21 +46,23 @@ public class ServicioTurnos {
                 CatalogoMensajes::turnoCancelado);
     }
 
+    // las 4 operaciones pasan por aqui: se guarda una copia, se aplica el cambio y se guarda en el archivo.
+    // si guardar falla se regresa a la copia, para no decir que funciono cuando no se guardo (RD-02)
     private ResultadoOperacion ejecutar(Supplier<Turno> operacion, Function<Turno, String> mensajeExito) {
-        EstadoSistema estadoAnterior = gestor.exportar();
+        List<Turno> turnosAntes = gestor.exportar();
+        long secuenciaAntes = gestor.getUltimaSecuencia();
         Turno turno;
-        
         try {
             turno = operacion.get();
         } catch (ReglaNegocioException | EntradaInvalidaException rechazo) {
             return ResultadoOperacion.error(rechazo.getMessage());
         }
         try {
-            repositorio.guardar(gestor.exportar());
+            repositorio.guardar(gestor.exportar(), gestor.getUltimaSecuencia());
         } catch (PersistenciaException fallo) {
-            gestor.restaurar(estadoAnterior);
+            gestor.restaurar(turnosAntes, secuenciaAntes);
             return ResultadoOperacion.error(CatalogoMensajes.errorAlGuardar(fallo));
         }
-        return ResultadoOperacion.exito(mensajeExito.apply(turno), turno.id());
+        return ResultadoOperacion.exito(mensajeExito.apply(turno), turno.getId());
     }
 }

@@ -15,7 +15,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Pruebas de {@link RepositorioArchivoTexto}: guardar, cargar y archivos dañados. */
 class RepositorioArchivoTextoTest {
 
     private static final LocalDateTime FECHA = LocalDateTime.of(2026, 11, 29, 10, 0, 5);

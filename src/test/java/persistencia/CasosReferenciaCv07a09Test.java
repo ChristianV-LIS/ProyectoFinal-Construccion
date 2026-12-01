@@ -18,7 +18,6 @@ import org.junit.jupiter.api.io.TempDir;
 import servicio.ServicioTurnos;
 import validacion.ValidadorEntradas;
 
-/** Casos CV-07 a CV-09 del ERS: reinicio y fallo de guardado con el archivo real. */
 class CasosReferenciaCv07a09Test {
 
     private static final Clock RELOJ_FIJO = Clock.fixed(Instant.parse("2026-11-29T16:00:00Z"), ZoneOffset.UTC);
@@ -96,7 +95,6 @@ class CasosReferenciaCv07a09Test {
         return new Sesion(gestor, new ServicioTurnos(gestor, repositorio, new ValidadorEntradas()));
     }
 
-    /** Simula una ejecución de la aplicación: un gestor y un servicio leídos del archivo. */
     private record Sesion(GestorTurnos gestor, ServicioTurnos servicio) {
 
         Turno buscar(String id) {
