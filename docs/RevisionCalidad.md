@@ -23,7 +23,7 @@ Esta verificación la hicimos de forma manual, ya que no configuramos una herram
 
 ## 3. Aspectos bien resueltos
 
-Encontramos varias cosas que funcionan bien y que conviene conservar. El paquete `dominio` no conoce Swing ni el archivo de datos, por lo que sus reglas se prueban sin abrir la ventana. Ninguna operación rechazada deja cambios a medias, y las pruebas lo comprueban comparando el estado antes y después del rechazo.
+El paquete `dominio` no conoce Swing ni el archivo de datos, por lo que sus reglas se prueban sin abrir la ventana. Ninguna operación rechazada deja cambios a medias, y las pruebas lo comprueban comparando el estado antes y después del rechazo.
 
 Las cuatro operaciones del servicio pasan por el mismo método (`ServicioTurnos.ejecutar`), así que el manejo de un fallo de guardado está escrito una sola vez. Las transiciones de `Turno` solo pueden llamarse desde el paquete `dominio` y el gestor entrega copias de los turnos, por lo que otras clases no pueden modificarlos sin pasar por sus reglas. Por último, durante la integración eliminamos el código de ejemplo con el que se creó el repositorio (`Main`, `MainTest` y `DividirTest`).
 
@@ -45,4 +45,4 @@ Las cuatro operaciones del servicio pasan por el mismo método (`ServicioTurnos.
 
 ## 5. Conclusión
 
-Consideramos que el código cumple las reglas de la ERS, y las pruebas automatizadas lo respaldan, incluidos los rechazos y los casos límite. Los hallazgos registrados corresponden a mantenibilidad y legibilidad, no a errores de funcionamiento. En una siguiente iteración atenderíamos primero el **1** (dependencia circular), el **3** (estado como texto) y el **10** (automatizar el estándar). Ninguno de ellos se aplicó en esta entrega.
+Consideramos que el código cumple las reglas de la ERS, y las pruebas automatizadas lo respaldan, incluidos los rechazos y los casos límite. Los hallazgos registrados corresponden a mantenibilidad y legibilidad, no a errores de funcionamiento. Los de mayor prioridad son el **1** (dependencia circular), el **3** (estado como texto) y el **10** (automatizar el estándar). Ninguno de ellos se aplicó en esta entrega.

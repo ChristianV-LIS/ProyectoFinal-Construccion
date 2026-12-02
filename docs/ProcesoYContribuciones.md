@@ -80,7 +80,11 @@ El entorno final no fue exactamente el que planeamos en la ADA-08. En aquella ac
 
 Tampoco utilizamos Jira. Como cada integrante tenía asignada una parte completa del sistema, el seguimiento lo llevamos con las ramas y los *pull requests* de GitHub. Esa es la razón de que las ramas tengan el nombre de cada integrante y no la clave de una tarea, como se había propuesto (por ejemplo, `APP-12-login`).
 
-GitHub Actions y CodeQL no se llegaron a configurar, de modo que las pruebas se corrieron de forma local con `mvn test` antes de subir cada parte y otra vez al terminar la integración. Por último, no agregamos al repositorio los diagramas de Astah que en la ADA-08 acordamos guardar en `docs`; la organización de los paquetes se explica en la sección *Estructura del proyecto* del README.
+Asimismo, no configuramos GitHub Actions ni CodeQL. Las partes se entregaron entre el 29 y el 30 de noviembre, y el proyecto compiló completo en `main` hasta el commit `f96457a`, al final del 30 de noviembre. Antes de ese punto, un flujo automático habría fallado en cada *pull request* por los errores de integración descritos en la sección 3, y después ya no quedaba tiempo para configurarlo y probarlo antes de la fecha de entrega. Por ello decidimos dedicar ese tiempo a corregir la integración y a verificar el proyecto de forma local con `mvn test`, cuyos resultados se documentan en `ResultadosPruebas.md`.
+
+En el caso de Astah, en la ADA-08 planeamos elaborar los diagramas antes de programar y guardarlos en `docs`. Al iniciar el proyecto definimos la división en capas directamente a partir de la ERS (sección 1), y cada integrante desarrolló su parte con base en esa división y en los requisitos asignados. Como los paquetes y sus responsabilidades quedaron claros de esa forma, priorizamos el código y las pruebas sobre los diagramas; la organización del sistema se describe en la sección *Estructura del proyecto* del README.
+
+Por último, en la ADA-08 acordamos que cada *pull request* lo aceptaría un integrante distinto de su autor. Todos los *pull requests* los integró Christian, que administraba el repositorio, por lo que el de la Parte 3, que era suya, no cumplió esa condición.
 
 ## 5. Aportaciones de cada integrante
 
