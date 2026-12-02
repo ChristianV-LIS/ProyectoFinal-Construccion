@@ -12,7 +12,6 @@ Las pruebas se identifican con el formato `Clase#método` y se encuentran en `sr
 
 - **Cumple:** el requisito está implementado y existe al menos una prueba automatizada que lo verifica.
 - **Cumple (inspección):** el requisito está implementado y su verificación se realiza revisando la interfaz, el código o el repositorio.
-- **Pendiente:** el requisito está implementado, pero falta registrar una evidencia que depende de la computadora de la demostración.
 
 ## 2. Requisitos funcionales
 
