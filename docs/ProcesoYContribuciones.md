@@ -5,7 +5,7 @@
 
 ## 1. Organización del trabajo
 
-Al inicio dividimos el sistema en cuatro partes con una carga de programación y pruebas similar. Cada integrante desarrolló una capa completa con sus pruebas unitarias:
+Al comenzar el proyecto dividimos el sistema en cuatro partes, procurando que cada una tuviera una cantidad parecida de código y de pruebas. A cada integrante le correspondió una capa completa junto con sus pruebas unitarias:
 
 | Parte | Responsabilidad | Paquetes |
 |---|---|---|
@@ -14,11 +14,11 @@ Al inicio dividimos el sistema en cuatro partes con una carga de programación y
 | 3 | Servicio: une el dominio con el guardado, reversión ante fallos y mensajes | `servicio` |
 | 4 | Interfaz gráfica en Swing y punto de entrada de la aplicación | `interfaz`, `aplicacion` |
 
-Cada integrante trabajó en su propia rama y entregó su parte mediante un *pull request* hacia `main`. Las tareas comunes (integración, README y documentación de la entrega) las asumió Christian, responsable de la Parte 3.
+Cada quien trabajó en su propia rama y entregó su parte con un *pull request* hacia `main`. Christian, además de la Parte 3, se encargó de integrar las partes y de preparar el README y la documentación de la entrega.
 
 ## 2. Historial de control de versiones
 
-Usamos Git para el control de versiones y GitHub para alojar el repositorio. Trabajamos con las siguientes ramas:
+El control de versiones se llevó con Git y el repositorio se alojó en GitHub. Las ramas que utilizamos fueron las siguientes:
 
 | Rama | Uso |
 |---|---|
@@ -29,18 +29,18 @@ Usamos Git para el control de versiones y GitHub para alojar el repositorio. Tra
 | `feature/parte4-interfaz-aplicacion` | Parte 4 (interfaz y aplicación) |
 | `AP-1-sumar`, `APP-1-sumar` | Práctica inicial del flujo de ramas y *pull requests* (noviembre) |
 
-La siguiente tabla muestra los commits de cada integrante considerando todas las ramas:
+En la siguiente tabla se muestra el número de commits de cada integrante en todas las ramas, contados hasta la integración final (`f96457a`):
 
 | Integrante | Usuario de GitHub | Commits |
 |---|---|---|
-| Christian Vargas | ChristianV-LIS | 16 |
-| Oscar de la Rosa | Lightz18 | 4 |
-| Amauri Sandoval | Amaurisandovaf | 1 |
-| Samuel Cauich | SamuelSalazar12 | 1 |
+| Christian Alexander Vargas Llanes | ChristianV-LIS | 16 |
+| Oscar de la Rosa García | Lightz18 | 4 |
+| Amauri Yael Sandoval Fuentes | Amaurisandovaf | 1 |
+| Samuel Abraham Cauich Salazar | SamuelSalazar12 | 1 |
 
 ## 3. Revisiones e integraciones
 
-Revisamos cada parte antes de incorporarla a `main`. Las integraciones quedaron registradas en el historial del repositorio:
+Antes de incorporar cada parte a `main` revisamos su código. Las integraciones quedaron registradas en el historial del repositorio:
 
 | Fecha | Commit | Integración |
 |---|---|---|
@@ -52,20 +52,17 @@ Revisamos cada parte antes de incorporarla a `main`. Las integraciones quedaron 
 | 30/11/2026 | `fc21e64` | Se acepta la Parte 2 (persistencia y validación) |
 | 30/11/2026 | `f96457a` | Corrección de errores de integración y creación del README |
 
-**Problemas encontrados al integrar.** Al unir las cuatro partes el proyecto no compilaba. Las causas principales fueron:
+### Problemas durante la integración
 
-- la Parte 3 se había escrito sobre una versión anterior del dominio;
-- dos archivos tenían un nombre distinto al de su clase;
-- la interfaz usaba métodos con otros nombres;
-- dos archivos de `validacion` se subieron vacíos.
+Cuando unimos las cuatro partes el proyecto no compilaba. La Parte 3 se había programado con una versión anterior del dominio, dos archivos tenían un nombre distinto al de su clase, la interfaz llamaba a métodos que en el dominio tenían otro nombre y dos archivos del paquete `validacion` se habían subido vacíos. Estos errores se corrigieron en el commit `f96457a`, y después ejecutamos las pruebas de las cuatro partes juntas para confirmar que todo funcionara.
 
-Corregimos estos puntos en el commit `f96457a` y verificamos que las pruebas de todas las partes pasaran juntas.
+### Asignación automática de turnos
 
-**Decisiones revisadas durante la integración.** Durante la integración también discutimos si un turno debía pasar automáticamente a la primera ventanilla libre. Lo descartamos porque contradice el caso CV-01 de la ERS y la aclaración del profesor de que el cajero indica cuándo termina la atención. Por eso, cada ventanilla tiene sus propios botones *Asignar siguiente* y *Finalizar*.
+En esta etapa también consideramos que un turno nuevo pasara directamente a la primera ventanilla libre. Al revisar la ERS vimos que esto contradice el caso CV-01 y lo que aclaró el profesor: es el cajero quien indica cuándo termina una atención y cuándo recibe al siguiente. Por ello mantuvimos los botones *Asignar siguiente* y *Finalizar* en cada ventanilla.
 
 ## 4. Entorno de trabajo y cambios respecto a la ADA-08
 
-Durante el desarrollo utilizamos las siguientes herramientas:
+Las herramientas que usamos durante el desarrollo fueron las siguientes:
 
 | Herramienta | Uso en el proyecto |
 |---|---|
@@ -75,29 +72,33 @@ Durante el desarrollo utilizamos las siguientes herramientas:
 | Apache Maven | Compilación, gestión de dependencias y ejecución de `mvn test` |
 | JUnit 5 | Pruebas unitarias y de integración |
 | Swing | Interfaz gráfica (incluida en Java) |
+| Asistentes de IA (Claude, ChatGPT y Gemini) | Apoyo para el código, las pruebas y la documentación (sección 6) |
 
-**Cambios respecto a lo planeado en la ADA-08:**
+### Cambios respecto a la ADA-08
 
-- **Interfaz con Swing en lugar de JavaFX.** JavaFX requiere bibliotecas adicionales según el sistema operativo. Cambiamos a Swing para que el proyecto pudiera ejecutarse en todas nuestras computadoras siguiendo únicamente el README.
-- **Verificación manual del estándar de codificación.** No llegamos a configurar una herramienta automática como Checkstyle, así que revisamos el código de forma manual. Lo registramos como oportunidad de mejora en `RevisionCalidad.md`.
+El entorno final no fue exactamente el que planeamos en la ADA-08. En aquella actividad elegimos IntelliJ IDEA como entorno principal y VS Code solo para la documentación y los cambios rápidos; sin embargo, todos terminamos programando en VS Code con el *Extension Pack for Java*, ya que con él pudimos compilar con Maven y correr las pruebas de JUnit sin problemas. Por eso el README y las capturas de las pruebas se hicieron en VS Code.
+
+Tampoco utilizamos Jira. Como cada integrante tenía asignada una parte completa del sistema, el seguimiento lo llevamos con las ramas y los *pull requests* de GitHub. Esa es la razón de que las ramas tengan el nombre de cada integrante y no la clave de una tarea, como se había propuesto (por ejemplo, `APP-12-login`).
+
+GitHub Actions y CodeQL no se llegaron a configurar, de modo que las pruebas se corrieron de forma local con `mvn test` antes de subir cada parte y otra vez al terminar la integración. Por último, no agregamos al repositorio los diagramas de Astah que en la ADA-08 acordamos guardar en `docs`; la organización de los paquetes se explica en la sección *Estructura del proyecto* del README.
 
 ## 5. Aportaciones de cada integrante
 
 | Integrante | Parte | Aportaciones principales | Evidencia |
 |---|---|---|---|
-| Samuel Cauich | 1. Dominio | Clases `Turno`, `EstadoTurno`, `Ventanilla`, `GestorTurnos` y excepciones del dominio; pruebas de dominio y casos CV-01 a CV-03 | Commit `bca542d` (*archivos de dominio*), rama `samuel-cauich`, integración `327964d` |
-| Oscar de la Rosa | 2. Persistencia y validación | `RepositorioArchivoTexto`, `ValidadorEstado`, `ValidadorEntradas` y sus pruebas | Commits `f625696`, `250240a`, `317f72f`, `484a40a`, rama `oscar-delarosa`, integración `fc21e64` |
-| Christian Vargas | 3. Servicio y tareas del equipo | `ServicioTurnos`, `ResultadoOperacion`, `CatalogoMensajes` y sus pruebas; creación del repositorio; revisión y aceptación de los *pull requests*; integración y corrección de errores; README y documentación de la entrega | Commits `8eb76e2`, `acdd669`, `b0b2c47`, integraciones `327964d`, `fbab74d`, `0c832a6`, `fc21e64`, `f96457a` |
-| Amauri Sandoval | 4. Interfaz y aplicación | `PantallaPrincipal` en Swing, `ConsultaTurnos`, `Confirmador`, `FormateadorEstado`, `Aplicacion` y pruebas de interfaz e integración | Commit `088ee71`, rama `feature/parte4-interfaz-aplicacion`, integración `fbab74d` |
+| Samuel Abraham Cauich Salazar | 1. Dominio | Clases `Turno`, `EstadoTurno`, `Ventanilla`, `GestorTurnos` y excepciones del dominio; pruebas de dominio y casos CV-01 a CV-03 | Commit `bca542d` (*archivos de dominio*), rama `samuel-cauich`, integración `327964d` |
+| Oscar de la Rosa García | 2. Persistencia y validación | `RepositorioArchivoTexto`, `ValidadorEstado`, `ValidadorEntradas` y sus pruebas | Commits `f625696`, `250240a`, `317f72f`, `484a40a`, rama `oscar-delarosa`, integración `fc21e64` |
+| Christian Alexander Vargas Llanes | 3. Servicio y tareas del equipo | `ServicioTurnos`, `ResultadoOperacion`, `CatalogoMensajes` y sus pruebas; creación del repositorio; revisión y aceptación de los *pull requests*; integración y corrección de errores; README y documentación de la entrega | Commits `8eb76e2`, `acdd669`, `b0b2c47`, integraciones `327964d`, `fbab74d`, `0c832a6`, `fc21e64`, `f96457a` |
+| Amauri Yael Sandoval Fuentes | 4. Interfaz y aplicación | `PantallaPrincipal` en Swing, `ConsultaTurnos`, `Confirmador`, `FormateadorEstado`, `Aplicacion` y pruebas de interfaz e integración | Commit `088ee71`, rama `feature/parte4-interfaz-aplicacion`, integración `fbab74d` |
 
 ## 6. Uso y validación de inteligencia artificial
 
-Utilizamos un asistente de inteligencia artificial (Claude) como apoyo en varias etapas del proyecto. Revisamos cada propuesta antes de incorporarla y la comprobamos con las pruebas. En la tabla se resume en qué lo usamos y cómo lo verificamos:
+Cada integrante usó el asistente de inteligencia artificial que eligió en la ADA-08: Amauri utilizó Gemini, Samuel utilizó ChatGPT, y Christian y Oscar utilizaron Claude. Ninguna respuesta se subió sin revisarla antes y sin correr las pruebas. La siguiente tabla resume las tareas en las que nos apoyamos en la IA y la forma en que revisamos el resultado:
 
-| Tarea | Aporte de la IA | Cómo lo verificamos |
+| Tarea | Apoyo de la IA | Revisión del equipo |
 |---|---|---|
-| Planeación | Propuesta de división del sistema en cuatro partes con carga similar | Ajustamos la propuesta y asignamos las partes |
-| Integración | Detección de los errores de compilación al unir las partes y adaptación de la capa de servicio y de persistencia a la versión final del dominio | Compilación del proyecto y ejecución de las pruebas de todas las partes juntas |
-| Revisión contra la ERS | Identificación de una función de asignación automática que contradecía el caso CV-01, de un posible identificador repetido al cargar archivos modificados y de transiciones de `Turno` accesibles desde fuera del dominio | Revisamos la ERS y agregamos pruebas para cada corrección |
-| Pruebas | Propuesta de pruebas adicionales: casos CV-04 a CV-06, prueba de rendimiento con 200 turnos y validación de identificadores | Ejecución de `mvn test` con 95 pruebas aprobadas; revisión de que cada prueba falle si se elimina la regla que verifica |
-| Documentación | Borradores del README, la matriz de cumplimiento, los resultados de pruebas y la revisión de calidad | Revisamos y ajustamos el contenido, y comprobamos que las referencias a clases y pruebas existieran en el código |
+| Planeación | Sugerencia para dividir el sistema en cuatro partes | Ajustamos la división y asignamos una parte a cada integrante |
+| Integración | Localizar los errores de compilación al unir las partes y adaptar el servicio y la persistencia a la versión final del dominio | Compilamos el proyecto y corrimos las pruebas de todas las partes |
+| Revisión contra la ERS | Señaló que la asignación automática contradecía el caso CV-01, que un archivo modificado a mano podía repetir identificadores y que las transiciones de `Turno` se podían llamar desde fuera del dominio | Comparamos cada punto con la ERS y agregamos una prueba por cada corrección |
+| Pruebas | Ideas de pruebas adicionales: casos CV-04 a CV-06, rendimiento con 200 turnos y validación de identificadores | Corrimos `mvn test` y revisamos que cada prueba comprobara lo que indica su nombre |
+| Documentación | Borradores del README, la matriz de cumplimiento, los resultados de pruebas y la revisión de calidad | Corregimos la redacción y verificamos que las clases y pruebas mencionadas existieran en el código |

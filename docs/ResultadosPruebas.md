@@ -41,7 +41,7 @@ mvn test -Dtest=PruebaRendimientoTest
 
 ## 4. Resultado general
 
-Maven ejecutó **95 pruebas** y las **95 resultaron aprobadas**, sin fallos, errores ni pruebas omitidas. La construcción terminó con el mensaje `BUILD SUCCESS`.
+Maven ejecutó 95 pruebas y todas resultaron aprobadas, sin fallos, errores ni pruebas omitidas. La construcción terminó con `BUILD SUCCESS`.
 
 ![Resultado de cada clase de prueba en mvn test](evidencias/02_mvn_test_resultados_por_clase.png)
 

@@ -104,24 +104,41 @@ La relación completa entre requisitos, componentes y pruebas se encuentra en `d
 
 ## Decisiones técnicas
 
-- **Java 17 y Swing.** Elegimos Swing porque viene incluido en Java y no necesita dependencias adicionales. Descartamos JavaFX porque requiere bibliotecas distintas según el sistema operativo.
-- **El orden FIFO se determina por la secuencia, no por el identificador ni por la hora** (RN-02). Cada turno recibe un número de secuencia creciente. Los identificadores no se reutilizan, aun después de cancelar un turno o de reiniciar la aplicación.
-- **La ocupación de las ventanillas no se almacena por separado.** La calculamos a partir del turno que está *En atención* en cada ventanilla, para no guardar el mismo dato en dos lugares.
-- **Cada ventanilla cuenta con sus propios botones.** La asignación y la finalización se hacen desde una ventanilla concreta (RF-04, RF-06), así que en lugar de una lista desplegable optamos por que cada ventanilla tuviera sus botones *Asignar siguiente* y *Finalizar*. El sistema decide qué turno pasa, que siempre es el que lleva más tiempo en espera. Los botones permanecen activos para que, si la operación no es válida, el usuario vea el motivo del rechazo (RF-05, RF-07).
-- **La finalización no asigna el siguiente turno.** El cajero indica cuándo terminó la atención y solicita el siguiente turno cuando está listo.
-- **Un fallo de guardado no deja cambios aplicados** (RD-02). Antes de cada operación, el servicio conserva una copia del estado. Si la escritura falla, se restaura esa copia y se muestra el error en lugar de un mensaje de éxito. La escritura se realiza primero en un archivo temporal que después reemplaza al original.
-- **Un archivo dañado no se sobrescribe** (RD-03). Si al iniciar el archivo no puede leerse o tiene datos incoherentes, la aplicación muestra el problema y se cierra sin modificarlo.
-- **Formato de texto plano.** Usamos un archivo de texto porque no requiere bibliotecas externas y su contenido se puede revisar a mano:
+### Lenguaje e interfaz
 
-  ```
-  SGT v1
-  ultimaSecuencia=3
-  T001;1;2026-11-30T10:00:05;ATENDIDO;V01
-  T002;2;2026-11-30T10:01:10;EN_ATENCION;V02
-  T003;3;2026-11-30T10:02:00;EN_ESPERA;
-  ```
+El proyecto está hecho en Java 17 y la interfaz en Swing. Elegimos Swing porque viene incluido en Java y no requiere instalar nada adicional; JavaFX, en cambio, necesita bibliotecas distintas según el sistema operativo.
 
-- **Las reglas se validan en el dominio** (RNF-S01). `GestorTurnos` verifica cada operación aunque se invoque sin la interfaz; la pantalla únicamente muestra la respuesta del servicio.
+### Orden de la fila
+
+El orden FIFO se determina con un número de secuencia que aumenta con cada turno registrado, y no con el identificador ni con la hora (RN-02). Los identificadores tampoco se reutilizan, aunque un turno se cancele o la aplicación se reinicie.
+
+### Ocupación de las ventanillas
+
+La ocupación de cada ventanilla no se guarda como un dato aparte. Se obtiene buscando qué turno está *En atención* en esa ventanilla, de modo que la tabla de ventanillas y el historial siempre coinciden.
+
+### Botones por ventanilla
+
+Como la asignación y la finalización se hacen desde una ventanilla concreta (RF-04, RF-06), cada ventanilla tiene sus propios botones *Asignar siguiente* y *Finalizar* en lugar de una lista desplegable. El sistema elige el turno que pasa, que siempre es el que lleva más tiempo esperando. Los botones nunca se desactivan; así, si el cajero intenta una operación que no procede, el área de mensajes le explica el motivo (RF-05, RF-07).
+
+Finalizar una atención no asigna el siguiente turno. El cajero decide cuándo termina y cuándo llama al siguiente, por lo que la aplicación no hace atenciones automáticas.
+
+### Guardado y recuperación
+
+Antes de cada operación el servicio guarda una copia del estado. Si falla la escritura del archivo, se restaura esa copia y se muestra el error en lugar de un mensaje de éxito (RD-02). El archivo se escribe primero en un temporal que después reemplaza al original. Si al iniciar el archivo está dañado o tiene datos incoherentes, la aplicación avisa y se cierra sin modificarlo (RD-03).
+
+Los datos se guardan en texto plano porque no depende de bibliotecas externas y se puede revisar a mano. Un archivo de ejemplo se ve así:
+
+```
+SGT v1
+ultimaSecuencia=3
+T001;1;2026-11-30T10:00:05;ATENDIDO;V01
+T002;2;2026-11-30T10:01:10;EN_ATENCION;V02
+T003;3;2026-11-30T10:02:00;EN_ESPERA;
+```
+
+### Validación en el dominio
+
+`GestorTurnos` revisa las reglas en cada operación aunque se llame sin la interfaz (RNF-S01). La pantalla solo muestra lo que responde el servicio.
 
 ## Estándar de codificación
 
